@@ -1,0 +1,39 @@
+name: Import new X posts and refresh Codex skills
+on:
+  push:
+    paths:
+      - 'data/incoming/**'
+      - '!data/incoming/.gitkeep'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: x-writing-skill-data-update
+  cancel-in-progress: false
+jobs:
+  import_posts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Excel parser
+        run: python -m pip install 'openpyxl==3.1.5'
+      - name: Process new files and update lookup indices
+        run: |
+          python scripts/import_posts.py --input data/incoming --apply
+          python scripts/verify.py
+      - name: Commit generated database and index changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/posts.jsonl data/import-manifest.json reports/latest.md .agents/skills
+          if ! git diff --cached --quiet; then
+            git commit -m "data: import new posts and refresh Codex skills"
+            git push
+          else
+            echo 'No new records; nothing to commit.'
+          fi
