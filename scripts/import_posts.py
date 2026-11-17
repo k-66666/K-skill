@@ -26,15 +26,17 @@ KNOWN_AUTHORS = {
     'yuziyyaa': 'Yuziyyaa @Yuziyyaa',
     'j4kcdq': 'Dzy @j4kcdq', 'dzy': 'Dzy @j4kcdq',
 }
-BODY_KEYS = ('正文', '内容', '帖子正文', '原帖正文', '推文', '推文内容', 'tweet', 'post_text', 'text', 'content', 'body')
-AUTHOR_KEYS = ('博主', '作者', '用户名', '账号', '账号名称', 'author', 'username', 'handle', 'user')
+BODY_KEYS = ('正文', '内容', '帖子正文', '原帖正文', '帖子全文', '全文', '推文', '推文内容', 'tweet', 'post_text', 'text', 'content', 'body')
+AUTHOR_KEYS = ('博主', '作者', '作者显示名', '用户名', '@用户名', '账号', '账号名称', 'author', 'username', 'handle', 'user')
 URL_KEYS = ('原帖链接', '帖子链接', '链接', 'url', 'post_url', 'link', 'tweet_url', 'source_url')
-DATE_KEYS = ('发布时间', '时间', '日期', 'posted_at', 'published_at', 'date', 'created_at')
-VIEWS_KEYS = ('浏览量', '播放量', '曝光量', 'views', 'impressions')
+DATE_KEYS = ('发布时间', '发帖时间', '时间', '日期', 'posted_at', 'published_at', 'date', 'created_at')
+VIEWS_KEYS = ('浏览量', '浏览', '播放量', '曝光量', 'views', 'impressions')
 LIKES_KEYS = ('点赞', '点赞数', 'likes', 'favorite_count')
-COMMENTS_KEYS = ('评论', '评论数', 'replies', 'comments')
+COMMENTS_KEYS = ('评论', '评论数', '回复', 'replies', 'comments')
 REPOST_KEYS = ('转发', '转发数', 'reposts', 'retweets')
 COLLECTED_KEYS = ('来源', '备注', '备注来源', 'source_name')
+FOLLOWERS_KEYS = ('粉丝数', '粉丝', 'followers', 'follower_count')
+COLLECT_KEYS = ('收藏', '收藏数', 'bookmarks', 'collects')
 
 
 def tostr(v: Any) -> str:
@@ -52,6 +54,20 @@ def get(row: dict[str, Any], aliases: tuple[str, ...]) -> str:
     for a in aliases:
         s = by_name.get(norm_name(a))
         if s: return s
+    # Header variants such as "发帖时间（东京时间 UTC+9）" should still map to "发帖时间".
+    for a in aliases:
+        key = norm_name(a)
+        for k, v in by_name.items():
+            if v and k.startswith(key):
+                return v
+    return ''
+
+
+def detect_tz(row: dict[str, Any]) -> str:
+    for k in row:
+        m = re.search(r'UTC\s*([+-]\d{1,2})(?::?(\d{2}))?', str(k), re.I)
+        if m:
+            return f'UTC{m.group(1)}' + (f':{m.group(2)}' if m.group(2) else '')
     return ''
 
 
@@ -76,6 +92,12 @@ def author_of(row: dict[str,Any], sheet: str, url: str) -> tuple[str,str]:
     if supplied:
         key=norm_name(supplied).lstrip('@')
         if key in KNOWN_AUTHORS: return KNOWN_AUTHORS[key], '用户提供的作者字段'
+        match=POST_RE.search(url)
+        if match:
+            handle=match.group(1)
+            if norm_name(handle) != key:
+                return f'{supplied} @{handle}', '用户提供的作者显示名 + 原帖URL账号名'
+            return supplied, '用户提供的作者字段（未独立核实）'
         return supplied, '用户提供的作者字段（未独立核实）'
     match=POST_RE.search(url)
     if match:
@@ -93,7 +115,9 @@ def classify(text: str)->list[str]:
     if re.search(r'之前.{0,45}现在|以前.{0,45}现在|结果|对比|vs\.?|反过来|却|但是',compact,re.I|re.S): tags.append('反差/对照')
     if re.search(r'我(?:最近|今天|刚|发现|用|试|碰到|遇到|同学)|自己(?:用|试|测)',text): tags.append('第一人称/经历叙述')
     if re.search(r'教程|如何|操作步骤|部署|开源|github|写代码|编程|API|mcp',text,re.I): tags.append('开发/教程')
-    if re.search(r'发布|上线|官宣|更新|新增|推出|灰测|突发',text): tags.append('消息/产品动态')
+    if re.search(r'发布|上线|官宣|更新|新增|推出|灰测|突发|launch|release|roll(?:ing|ed)? out|announc|available now|ships?',text,re.I): tags.append('消息/产品动态')
+    if re.search(r'\b(leak|leaked|rumor|rumour|reportedly|spotted|sources? say|my sources|unconfirmed)\b',text,re.I): tags.append('爆料/未证实')
+    if re.search(r'\b(benchmark|bench|score|scores|leaderboard|eval|percent|%)\b',text,re.I): tags.append('数据/评测')
     return tags or ['日常观察/待人工细分']
 
 
@@ -144,6 +168,19 @@ def make_post(row:dict[str,Any], filename:str, sheet:str, rownum:int) -> dict[st
         'ingested_at':now,'annotation_method':'启发式自动标签（待人工复核）',
         'original_author_verified':False,
     }
+    handle_match=POST_RE.search(link)
+    if handle_match: post['handle']='@'+handle_match.group(1)
+    for field,keys,numeric in (
+        ('display_name',('作者显示名','display_name','name'),False),
+        ('followers',FOLLOWERS_KEYS,True),
+        ('collects',COLLECT_KEYS,True),
+    ):
+        value=get(row,keys)
+        if value:
+            post[field]=value
+            if numeric: post[field+'_num']=as_number(value)
+    tz=detect_tz(row)
+    if tz: post['posted_at_tz']=tz
     post['post_id'] = url_id(link) or 'text:'+content_key(body)[:24]
     if author=='未确认作者': post['flags'].append('作者待确认：不得根据文风冒认')
     return post
