@@ -4,6 +4,7 @@ on:
     paths:
       - 'data/incoming/**'
       - '!data/incoming/.gitkeep'
+      - '.github/workflows/import-new-posts.yml'
   workflow_dispatch:
 permissions:
   contents: write
@@ -30,7 +31,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/posts.jsonl data/import-manifest.json reports/latest.md .agents/skills
+          git add -A -- data reports .agents/skills
           if ! git diff --cached --quiet; then
             git commit -m "data: import new posts and refresh Codex skills"
             git push
