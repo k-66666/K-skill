@@ -1,6 +1,6 @@
 # AI X Writing Skills · GitHub + Codex 私有工作区
 
-当前提供：**4 套写作 Skill + 1 套每日素材管理 Skill**，从用户已有 3497 条帖子作为初始素材。后续不同博主的投稿可以直接混在一张 Excel 中，不要求提前分类。
+当前提供：**4 套作者写法 Skill + 1 套每日素材管理 Skill + 1 套主控 Skill + 1 套 humanizer + 3 套辅助 Skill（共 10 套）**，从用户已有 3497 条帖子作为初始素材。后续不同博主的投稿可以直接混在一张 Excel 中，不要求提前分类。
 
 ## 一次安装
 
@@ -48,3 +48,13 @@ python .agents/skills/ai-xingyu/scripts/check_overlap.py --text "这是一段用
 - 从帖子或截图识别作者有不确定性：有原帖固定链接的可提取账号名，但引用别人的链接不是作者证据；无可靠身份时不胡猜。
 - GitHub Actions 自动更新的是数据与索引，**不会**让 Codex 在云端即时同步到你本地 Windows；本地仍需 Pull。
 - 不要把任何 API 密钥、Cookie、密码或其他私有凭证放进 Excel 或仓库。
+
+## Gemini Skills 安装（网页/手机应用）
+
+本仓库的 10 套技能都位于 `.agents/skills/<name>/SKILL.md`。
+
+**Gemini Apps（Skills 页面）：** 先在仓库根目录执行 `python scripts/package_gemini_skills.py`，会输出 `dist/gemini-skills/` 下**每个 Skill 一个独立 zip**。打开 Gemini → Customize → Skills → Create → Upload，分别上传对应 ZIP 并启用（ZIP 根目录必须有 SKILL.md）。推荐 `x-ai-banger` 为唯一成稿主控；其余按需辅助。更新 GitHub 不会自动更新 Gemini 已上传的技能，修改后需要 Replace skill。
+
+**Gemini CLI / Codex 本地项目：** 拉取仓库后在仓库目录工作；Gemini CLI 支持识别 `.agents/skills/`，可用 `/skills list` 检查，必要时 `/skills reload`。CLI 也可用 `gemini skills install <repo-url> --path .agents/skills/<skill-name>` 分别安装（私有仓库需要本地已具备相应 Git 访问凭据）。本地执行查重和导入脚本仍需 Python 3.10+。
+
+注意：Gemini Apps 的 Skill 上传支持指令与参考文件，但**不支持脚本对外部网站发起网络请求**，也不能依靠上传 Skill 让它自动监控 X、调用 GitHub 写权限或静默运行本地 Python。事实/时效核验需要当前对话可用的搜索工具；素材入库/查重脚本可通过本地 Codex、Gemini CLI 或手动工作流执行。
