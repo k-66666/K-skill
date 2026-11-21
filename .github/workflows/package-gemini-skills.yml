@@ -1,0 +1,44 @@
+name: Package Gemini Skills
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.agents/skills/**'
+      - 'scripts/package_gemini_skills.py'
+      - '.github/workflows/package-gemini-skills.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build one Gemini ZIP per Skill
+        run: python scripts/package_gemini_skills.py
+      - name: Check ZIP structure
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          packages = sorted(Path('dist/gemini-skills').glob('*.zip'))
+          assert len(packages) == 10, f'Expected 10 skills, got {len(packages)}'
+          for p in packages:
+              with ZipFile(p) as z:
+                  assert 'SKILL.md' in z.namelist(), p.name
+          print('PASS:', len(packages), 'Gemini Skill packages')
+          PY
+      - name: Upload ready-to-import ZIPs
+        uses: actions/upload-artifact@v4
+        with:
+          name: gemini-skills-all-10
+          path: dist/gemini-skills/*.zip
+          if-no-files-found: error
+          retention-days: 30
