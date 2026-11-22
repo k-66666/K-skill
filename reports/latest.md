@@ -1,166 +1,20 @@
 # 混合素材增量导入报告
 
-- 生成时间（UTC）：2026-11-22T19:30:42Z
-- 本次新增加入：**543** 条
-- 重复或已有：115 条
+- 生成时间（UTC）：2026-11-22T19:32:33Z
+- 本次新增加入：**0** 条
+- 重复或已有：100 条
 - 作者未确认：0 条
-- 内容需要人工复核：32 条
-- 素材总量：**3697 → 4240** 条
+- 内容需要人工复核：0 条
+- 素材总量：**4240 → 4240** 条
 
 ## 新增作者（以原帖链接或提供字段识别）
 
-- @mxllkm: 167
-- 兴雨 @YxzRainy: 32
-- Patrick 老派 @laopai1990: 28
-- Yuziyyaa @Yuziyyaa: 24
-- Dzy @j4kcdq: 20
-- 相宁 @xiangning0: 16
-- JangXiin @JangXiin: 12
-- 多云 @duoyun_77: 11
-- Michael Lee @MichaelLee009: 9
-- Chubby♨️ @kimmonismus: 9
-- 宝玉 @dotey: 8
-- xiax｜AI & Agents @xiax0603: 6
-- myles bsi @mylesBaiM: 5
-- feishu @feishutoday: 5
-- milo @ShuaiMaLong: 5
-- 铁锤人 @lxfater: 5
-- Tibo @thsottiaux: 5
-- SuSu_酥酥👅 (@NFT_Chen) @NFT_Chen: 5
-- HoneyBiu: 4
-- Nora @wellzhiai: 4
-- 王长川 @changchuan888: 4
-- SuSu_酥酥👅 @NFT_Chen: 4
-- Leo · Building w/ AI @leo114119: 4
-- 歸藏(guizang.ai) @op7418: 3
-- 三票先生Mr.3rights @threerights1: 3
-- Orange AI @oran_ge: 3
-- 思维怪怪 @0xLogicrw: 3
-- Anthropic @AnthropicAI: 3
-- Chetaslua: 3
-- Token Gremlin: 3
-- Andrew Curran: 3
-- 🚨 AI News | TestingCatalog @testingcatalog: 3
-- 雪踏乌云 @Pluvio9yte: 3
-- Elon Musk: 3
-- 鹍哥 @taketokennn: 2
-- 总裁简报 CEO Briefing @CEOBriefing: 2
-- pop corn* @nmyx888: 2
-- WeZZard @realWeZZard: 2
-- 黑铁 @heitieya: 2
-- Sam @himsam181337: 2
-- Lisan al Gaib @scaling01: 2
-- AI Tracker Bot: 2
-- ahhhhfs @abskoop: 2
-- 黄小寒 @Andy_whhh: 2
-- Google Gemini @GeminiApp: 2
-- Ding @dingyi: 2
-- 黄小寒 (@Andy_whhh) @Andy_whhh: 2
-- 歸藏(guizang.ai) (@op7418) @op7418: 2
-- 土三哥观察分享 (@haotianche21370) @haotianche21370: 2
-- Ding (@dingyi) @dingyi: 2
-- 小互 (@xiaohu) @xiaohu: 2
-- 王长川 (@changchuan888) @changchuan888: 2
-- 兴雨 (@YxzRainy) @YxzRainy: 2
-- wangwang @wangwan97978269: 1
-- Andy Stewart @manateelazycat: 1
-- miqi @WeiSumiqixai: 1
-- Summer @Summer_PPG: 1
-- Leaf Yeah! @leaf_sanren: 1
-- Prism @PrismChemAI: 1
-- 雨哥向前冲 @xiangxiang103: 1
-- Shlcy @CY160909: 1
-- 方圆 @fangyuan093: 1
-- Eian @EianLu: 1
-- 启明破晓 @hiwise_aigc: 1
-- LE @lewangx: 1
-- 越川 @Rakel076: 1
-- Max @Maxq5xs: 1
-- 艾比特 @Btc8888BT: 1
-- goDavi（狗大V国际版） @corndogjpn2: 1
-- 翔子 @shx7016: 1
-- Kxians @xulijian1994: 1
-- 阿蔺A-Lin @alin_zone: 1
-- Rain · D @ScarletWave7: 1
-- AI樱木 @0xSilver_Time: 1
-- Andrey Gorshkov @9andrey9: 1
-- 离岸工具包🎒 @Stanllll6o: 1
-- TFFHMR @daxiniu1: 1
-- Noe1017 @Noe1017_Monad: 1
-- 真实英雄（Truth Hero） @H0nki147: 1
-- kelly /Crypto & RWA @Kelly88Eth: 1
-- OpenAI: 1
-- 小北 @xiaobei_2026: 1
-- 车圈Tony @luchonglie: 1
-- 李老师不是你老师 @whyyoutouzhele: 1
-- 老木Nova @laomunova: 1
-- Stanley @Stanleysobest: 1
-- 爱吃折耳根的Ace @_zheergen: 1
-- CuiMao: 1
-- Mimo🍀 @aura_uniiiii: 1
-- 多伦多方脸 @torontobigface: 1
-- 实践哥 Li @MinLiBuilds: 1
-- 向阳乔木 @vista8: 1
-- Yanhua @yanhua1010: 1
-- 傲慢 @bei351009016: 1
-- 掷三十 @BlackManbn: 1
-- 鸡骑猫 @mspd4100: 1
-- 看不懂的SOL @DtDt666: 1
-- 泊舟 @bozhou_ai: 1
-- 陳威廉 @williamlab: 1
-- 李家俊 Bryan @Bryan_Explorer: 1
-- Barret李靖 @Barret_China: 1
-- Gorden Sun: 1
-- 土三哥观察分享 @haotianche21370: 1
-- Sac @Saccc_c: 1
-- lumxss @bkdgiffug: 1
-- 勃勃OC @bboczeng: 1
-- JZBS @JZBSSZBS: 1
-- Google DeepMind: 1
-- 高静宇 | AI 落地 @gaojingyu: 1
-- 孔乙观察 (@KongYiGC) @KongYiGC: 1
-- Alan Chen (@alanchen) @alanchen: 1
-- 竑予（蓝 v+Ai 充值） (@Hongyu_XAi) @Hongyu_XAi: 1
-- 相宁 (@xiangning0) @xiangning0: 1
-- Noe1017 (@Noe1017_Monad) @Noe1017_Monad: 1
-- 思维怪怪 (@0xLogicrw) @0xLogicrw: 1
-- 阑夕 (@foxshuo) @foxshuo: 1
-- 宝玉 (@dotey) @dotey: 1
-- Crypto满满 (@cymm66) @cymm66: 1
-- Patrick 老派 (@laopai1990) @laopai1990: 1
-- 小墨同学 (@xiaomovps) @xiaomovps: 1
-- Hope C 陈刀仔 (@EdwinCh43136084) @EdwinCh43136084: 1
-- 0xYi暖阳🕊️ (@0xYi666) @0xYi666: 1
-- 老K的投资实验室 (@LaoK201106) @LaoK201106: 1
-- Dzy (@j4kcdq) @j4kcdq: 1
-- 傲慢 (@bei351009016) @bei351009016: 1
-- 1024 (@1024DevHub) @1024DevHub: 1
-- Berryxia.AI (@berryxia) @berryxia: 1
-- 鹍哥 (@taketokennn) @taketokennn: 1
-- Leo · Building w/ AI (@leo114119) @leo114119: 1
-- Youzi (@Yuziyyaa) @Yuziyyaa: 1
-- 香港老雷 (@btcmos) @btcmos: 1
-- VkDream (@VeknQAQ) @VeknQAQ: 1
-- 卡卡 (@xKaka1456) @xKaka1456: 1
 
 ## 自动分类（每条可多标签）
 
-- 讨论/提问: 182
-- 日常观察/待人工细分: 182
-- 消息/产品动态: 102
-- 反差/对照: 86
-- 强情绪/快评: 83
-- 开发/教程: 78
-- 第一人称/经历叙述: 13
-- 数据/评测: 11
 
 ## 本次处理文件
 
 - `data/incoming/2026-11-18-viral-posts.jsonl`：读取 100 行
-- `data/incoming/AI热帖-2026-11-19.xlsx`：读取 120 行
-- `data/incoming/AI热帖-2026-11-20.xlsx`：读取 120 行
-- `data/incoming/中文区AI博主帖-2026-11-19.xlsx`：读取 100 行
-- `data/incoming/中文区近5小时热帖-2026-11-19-1646(1).xlsx`：读取 50 行
-- `data/incoming/果汁仙人-AI帖浏览过1000-2026-11-21(1).xlsx`：读取 168 行
 
 > 作者字段来源只来自已填写字段、原帖链接或明确的工作表名。风格相近不等于作者相同。此处是启发式分类，不是模型微调，也不是全网查重。
