@@ -2,9 +2,20 @@
 
 > 给写作 Skill 用的背景库，不进正文，也不对外发布。
 > 更新方式：每天收帖后按 `ai-material-ingest` 第 8–10 步追加，只收能核实的词，查不到的标“传闻”或不写。
-> 用法：黑话、代号、模型档案可以长期复用；具体事件仍受“提问前 6 小时内”约束，不能拿旧事件当新瓜。
+> 用法：黑话、代号、模型档案可以长期复用；**仅时效性模式**的具体事件受“提问前 6 小时内首发/重大进展”约束；半时效性可使用近期旧闻作为角色背景，但不能声称刚刚发生。
 
 ## 一、时效词（按日期）
+
+### 2026-11-22 · 热点雷达快照（JST，用户提交，未逐条独立核实）
+
+- **[完整归档：21 条近期热点、时间、浏览量快照、原帖URL与传闻隔离](hotspots/2026-11-22.md)**。**先读完整归档再写半时效性，不能只拿词名硬造梗**。
+- **Tesla / FSD v15**：Reality View、reality revisualizer、GTA 式可视化、天空箭头、AI4 TRIP、25倍关键安全场景（厂商声称）；Elon 的 XV / Tesla SI、实时AI视频、轨道太阳能与算力现金流讨论。
+- **Claude / 数学**：Alpöge、黎曼猜想、Lean FRO / Mathlib Initiative、约 1700 万行证明库；须区分研究者声称/公开代码/编译与数学界认可，不可直接喊“绝对证明”。
+- **Google / 编程**：Antigravity 全员重置 Gemini 额度、缓存优化约22%（Varun 原帖口径）；Neon + AGY CLI、AA Coding Agent Index、SWE-sweep；Logan 建议用 Carbon/Neon 而非 Argon。
+- **OpenAI / 模型口碑**：GPT-6.2 Astra(Max) Agent Arena 编程分 1338 对上代1288、写作/翻译用户确认率 91.2%→85.9%（Arena 评测口径）；Greg 讨论 AI 生成游戏及 alignment 榜单。
+- **本地模型**：Inkling 2 Mini、26.4B 总/3.4B 激活/约20GB权重与 32GB M5 Pro SVG 样例；Qwen 3.8 27B 作为单次社区对照，不能据此断言整体胜负。
+- **传闻隔离**：Lean 编译器“桩程序”、Gestalt 认领 Inkling 2 / GLM 5.5、Claude Saga 6 2294 PS 图、Alpöge 的 Navier-Stokes 结果；以及 Grok 4.8、Krypton、GLM 5.5 发布时间等未核验内容，**不得写成官宣**。
+- **半时效创作原则**：先读本词库 + `data/hotspots/` 最近 7 天归档；选仍在圈里热议的具体角色 → 找该版本独有的能力、额度、榜单/用户差异 → 写一个自然反应或冲突 → 删掉解释笑点的尾巴。不是把型号塞进万年通用笑话里。
 
 ### 2026-11-21
 
