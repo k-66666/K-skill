@@ -28,8 +28,9 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           from zipfile import ZipFile
+          expected = [d for d in Path('.agents/skills').iterdir() if d.is_dir() and (d / 'SKILL.md').is_file()]
           packages = sorted(Path('dist/gemini-skills').glob('*.zip'))
-          assert len(packages) == 10, f'Expected 10 skills, got {len(packages)}'
+          assert len(packages) == len(expected) and len(packages) >= 12, f'Expected {len(expected)} skills, got {len(packages)}'
           for p in packages:
               with ZipFile(p) as z:
                   assert 'SKILL.md' in z.namelist(), p.name
@@ -38,7 +39,7 @@ jobs:
       - name: Upload ready-to-import ZIPs
         uses: actions/upload-artifact@v4
         with:
-          name: gemini-skills-all-10
+          name: gemini-skills-all
           path: dist/gemini-skills/*.zip
           if-no-files-found: error
           retention-days: 30
