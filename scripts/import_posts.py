@@ -22,18 +22,19 @@ POST_RE = re.compile(r'https?://(?:www\.)?(?:x\.com|twitter\.com)/([A-Za-z0-9_]+
 DATE_NOW = lambda: datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 KNOWN_AUTHORS = {
     'yxzrainy': '兴雨 @YxzRainy', '兴雨': '兴雨 @YxzRainy',
-    'jangxiin': 'JangXiin @JangXiin',
-    'yuziyyaa': 'Yuziyyaa @Yuziyyaa',
+    'jangxiin': 'JangXiin @JangXiin', 'xiin': 'JangXiin @JangXiin',
+    'yuziyyaa': 'Yuziyyaa @Yuziyyaa', 'youzi': 'Yuziyyaa @Yuziyyaa',
     'j4kcdq': 'Dzy @j4kcdq', 'dzy': 'Dzy @j4kcdq',
+    '果汁仙人': '果汁仙人',
 }
-BODY_KEYS = ('正文', '内容', '帖子正文', '原帖正文', '帖子全文', '全文', '推文', '推文内容', 'tweet', 'post_text', 'text', 'content', 'body')
-AUTHOR_KEYS = ('博主', '作者', '作者显示名', '用户名', '@用户名', '账号', '账号名称', 'author', 'username', 'handle', 'user')
+BODY_KEYS = ('正文', '内容', '帖子正文', '原帖正文', '帖子全文', '完整原文', '完整文案', '原文', '帖子内容', '全文', '推文', '推文内容', 'tweet', 'post_text', 'text', 'content', 'body')
+AUTHOR_KEYS = ('博主', '作者', '作者名', '作者显示名', '用户名', '@用户名', '@handle', '账号', '账号名称', 'author', 'username', 'handle', 'user')
 URL_KEYS = ('原帖链接', '帖子链接', '链接', 'url', 'post_url', 'link', 'tweet_url', 'source_url')
 DATE_KEYS = ('发布时间', '发帖时间', '时间', '日期', 'posted_at', 'published_at', 'date', 'created_at')
 VIEWS_KEYS = ('浏览量', '浏览', '播放量', '曝光量', 'views', 'impressions')
-LIKES_KEYS = ('点赞', '点赞数', 'likes', 'favorite_count')
-COMMENTS_KEYS = ('评论', '评论数', '回复', 'replies', 'comments')
-REPOST_KEYS = ('转发', '转发数', 'reposts', 'retweets')
+LIKES_KEYS = ('点赞', '点赞数', '赞', 'likes', 'favorite_count')
+COMMENTS_KEYS = ('评论', '评论数', '回复', '回复数', 'replies', 'comments')
+REPOST_KEYS = ('转发', '转发数', '转', 'reposts', 'retweets')
 COLLECTED_KEYS = ('来源', '备注', '备注来源', 'source_name')
 FOLLOWERS_KEYS = ('粉丝数', '粉丝', 'followers', 'follower_count')
 COLLECT_KEYS = ('收藏', '收藏数', 'bookmarks', 'collects')
@@ -42,7 +43,8 @@ COLLECT_KEYS = ('收藏', '收藏数', 'bookmarks', 'collects')
 def tostr(v: Any) -> str:
     if v is None: return ''
     if isinstance(v, datetime): return v.strftime('%Y-%m-%d %H:%M:%S')
-    return str(v).strip()
+    s = str(v).replace('\r\n', '\n').replace('\r', '\n').replace('\u2028', '\n').replace('\u2029', '\n').replace('\x85', '\n')
+    return s.strip()
 
 
 def norm_name(v: Any) -> str:
@@ -194,18 +196,65 @@ def read_tabular(path:pathlib.Path):
     elif suffix == '.xlsx':
         try:
             from openpyxl import load_workbook
-        except ImportError as exc:
-            raise RuntimeError('Excel 需要 openpyxl：python -m pip install openpyxl') from exc
-        wb=load_workbook(path,read_only=True,data_only=True)
-        for ws in wb.worksheets:
-            values=ws.iter_rows(values_only=True)
-            try: header=next(values)
-            except StopIteration: continue
-            names=[tostr(h) if h is not None else f'_column{i}' for i,h in enumerate(header)]
-            for idx,vals in enumerate(values,2):
-                if all(v is None for v in vals): continue
-                yield (dict(zip(names,vals)),ws.title,idx)
-        wb.close()
+            wb=load_workbook(path,read_only=True,data_only=True)
+            for ws in wb.worksheets:
+                values=ws.iter_rows(values_only=True)
+                try: header=next(values)
+                except StopIteration: continue
+                names=[tostr(h) if h is not None else f'_column{i}' for i,h in enumerate(header)]
+                for idx,vals in enumerate(values,2):
+                    if all(v is None for v in vals): continue
+                    yield (dict(zip(names,vals)),ws.title,idx)
+            wb.close()
+        except ImportError:
+            import zipfile, xml.etree.ElementTree as ET
+            NS = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
+            def col_idx(cell_ref: str) -> int:
+                letters = ''.join(ch for ch in cell_ref if ch.isalpha()).upper()
+                n = 0
+                for ch in letters:
+                    n = n * 26 + (ord(ch) - 64)
+                return max(0, n - 1)
+            with zipfile.ZipFile(path) as z:
+                shared = []
+                if 'xl/sharedStrings.xml' in z.namelist():
+                    root = ET.fromstring(z.read('xl/sharedStrings.xml'))
+                    for si in root.findall(f'{NS}si'):
+                        shared.append(''.join(t.text or '' for t in si.iter(f'{NS}t')))
+                wb_root = ET.fromstring(z.read('xl/workbook.xml'))
+                sheet_titles = [s.attrib.get('name', f'Sheet{i+1}') for i, s in enumerate(wb_root.iter(f'{NS}sheet'))]
+                sheet_files = sorted(n for n in z.namelist() if n.startswith('xl/worksheets/sheet') and n.endswith('.xml'))
+                for title, sfile in zip(sheet_titles, sheet_files):
+                    sroot = ET.fromstring(z.read(sfile))
+                    parsed_rows = []
+                    for r_elem in sroot.iter(f'{NS}row'):
+                        row_map = {}
+                        for idx_c, c in enumerate(r_elem.findall(f'{NS}c')):
+                            ci = col_idx(c.attrib.get('r', '')) if c.attrib.get('r') else idx_c
+                            t = c.attrib.get('t')
+                            v = c.find(f'{NS}v')
+                            is_el = c.find(f'{NS}is')
+                            if t == 's' and v is not None and v.text is not None:
+                                val = shared[int(v.text)]
+                            elif is_el is not None:
+                                val = ''.join(x.text or '' for x in is_el.iter(f'{NS}t'))
+                            elif v is not None and v.text is not None:
+                                val = v.text
+                            else:
+                                val = ''
+                            row_map[ci] = val
+                        if row_map:
+                            mx = max(row_map) + 1
+                            parsed_rows.append([row_map.get(k, '') for k in range(mx)])
+                    if not parsed_rows:
+                        continue
+                    header = parsed_rows[0]
+                    names = [tostr(h) if tostr(h) else f'_column{i}' for i, h in enumerate(header)]
+                    for idx, vals in enumerate(parsed_rows[1:], 2):
+                        if all(not tostr(v) for v in vals):
+                            continue
+                        padded = vals + [''] * max(0, len(names) - len(vals))
+                        yield (dict(zip(names, padded)), title, idx)
     elif suffix == '.jsonl':
         with path.open('r',encoding='utf-8-sig') as f:
             for idx,line in enumerate(f,1):

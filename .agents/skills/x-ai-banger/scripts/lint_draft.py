@@ -52,6 +52,12 @@ MODEL_NOISE_RE = re.compile(
 NOT_X = re.compile(r"不是[^。！？\n]{0,25}而是")
 EMOJI = re.compile("[\U0001F300-\U0010FFFF\u2600-\u27BF\u2B00-\u2BFF]")
 
+# 正向爆款基因抓手检测（4大抓手至少命中1项，拦截温吞空泛的“假半时效”）
+VIRAL_NUM_RE = re.compile(r"(?:\d+(?:\.\d+)?\s*(?:%|刀|美元|美金|块|元|倍|分|小时|分钟|秒|天|万|亿|GB|TB|B|x|X)|\$\s*\d+)")
+VIRAL_CLASH_RE = re.compile(r"(?i)(?:vs|平替|吊打|秒了|秒杀|拉爆|按着打|尾灯|堵在泉水|反超|碾压|达里奥|dario|tibo|老马|马斯克|奥特曼|梁文锋|梁圣|varun|logan|theo|@grok)")
+VIRAL_PAIN_RE = re.compile(r"(?:封号|封禁|额度|重置|\+86|梯子|白嫖|会员|订阅|降智|反代|土区|美区|申诉|风控|缓存|套牢|破发|算力不足)")
+VIRAL_SKELETON_RE = re.compile(r"(?:[A-B][\.\、：:]|二选一|四选一|好消息|坏消息|虚假的|真正的|第一档|第二档|我[：:]|冷知识[：:]|突发.{0,4}消息|不懂就问|问个问题|亲爱的)")
+
 
 def split_posts(raw):
     fences = re.findall(r"```(?:text|md|markdown)?\s*\n(.*?)\n```", raw, re.S | re.I)
@@ -146,6 +152,16 @@ def check(post, max_chars, max_line, self_tweets):
         if pat.search(last_line):
             probs.append(f"AI总结/对称尾句: {last_line[:22]}")
             break
+
+    # 正向爆款抓手检查（数字/账单、人物/竞品对撞、国内生存痛点、强反差骨架 至少具备其一）
+    has_hook_gene = (
+        bool(VIRAL_NUM_RE.search(post))
+        or bool(VIRAL_CLASH_RE.search(post))
+        or bool(VIRAL_PAIN_RE.search(post))
+        or bool(VIRAL_SKELETON_RE.search(post))
+    )
+    if not has_hook_gene:
+        probs.append("缺少爆点抓手(无具体数字/人物竞品冲突/用户痛点/强反差骨架，疑似温吞空泛稿)")
 
     # Check against Guozhi Xianren's own 162 past tweets (excluding model names)
     if self_tweets:
