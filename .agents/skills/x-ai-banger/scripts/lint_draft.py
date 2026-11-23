@@ -18,6 +18,7 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
 SELF_CORPUS = HERE / "references" / "all_original_tweets.txt"
+DELIVERED_CORPUS = HERE / "references" / "delivered_history.txt"
 
 BANNED = [
     "首先", "其次", "总之", "综上", "赋能", "闭环", "抓手", "矩阵",
@@ -102,6 +103,34 @@ def load_self_tweets():
     return tweets
 
 
+def load_delivered_tweets():
+    if not DELIVERED_CORPUS.exists():
+        return []
+    raw = DELIVERED_CORPUS.read_text(encoding="utf-8", errors="ignore")
+    blocks = split_posts(raw)
+    tweets = []
+    for t in blocks:
+        c = clean_for_ngram(t, strip_models=True)
+        if len(c) >= 15:
+            tweets.append((t, ngrams(c, 3), ngrams(c, 4)))
+    return tweets
+
+
+def append_delivered(posts):
+    DELIVERED_CORPUS.parent.mkdir(parents=True, exist_ok=True)
+    existing = DELIVERED_CORPUS.read_text(encoding="utf-8", errors="ignore") if DELIVERED_CORPUS.exists() else ""
+    existing_keys = {clean_for_ngram(p, strip_models=False) for p in split_posts(existing)}
+    added = 0
+    with DELIVERED_CORPUS.open("a", encoding="utf-8") as fp:
+        for p in posts:
+            k = clean_for_ngram(p, strip_models=False)
+            if k and k not in existing_keys:
+                existing_keys.add(k)
+                fp.write(f"\n---\n{p.strip()}\n")
+                added += 1
+    return added
+
+
 def is_valid_list_run(consec_lines):
     """判断连续无空行的多行是否属于合法列表体/对比体/对话体"""
     if len(consec_lines) < 2:
@@ -110,7 +139,7 @@ def is_valid_list_run(consec_lines):
     return matched >= len(consec_lines) - 1
 
 
-def check(post, max_chars, max_line, self_tweets):
+def check(post, max_chars, max_line, self_tweets, delivered_tweets=None):
     probs = []
     chars = len(re.sub(r"\s+", "", post))
     if chars > max_chars:
@@ -194,6 +223,28 @@ def check(post, max_chars, max_line, self_tweets):
             if best_sim >= 0.28:
                 probs.append(f"疑似撞自己历史原帖(重合度{best_sim:.2f}): 「{best_snip}...」")
 
+    # Check against previously delivered drafts to prevent repeating old copy
+    if delivered_tweets:
+        c = clean_for_ngram(post, strip_models=True)
+        if len(c) >= 15:
+            g3 = ngrams(c, 3)
+            g4 = ngrams(c, 4)
+            best_sim = 0.0
+            best_snip = ""
+            for orig_t, og3, og4 in delivered_tweets:
+                if not g3 or not og3:
+                    continue
+                denom3 = max(20, min(len(g3), len(og3)))
+                denom4 = max(18, min(len(g4), len(og4)))
+                ov3 = len(g3 & og3) / denom3
+                ov4 = len(g4 & og4) / denom4 if g4 and og4 else 0
+                score = max(ov3, ov4 * 1.15)
+                if score > best_sim:
+                    best_sim = score
+                    best_snip = orig_t.replace("\n", " ")[:32]
+            if best_sim >= 0.28:
+                probs.append(f"撞车之前已交付的旧文案(重合度{best_sim:.2f}): 「{best_snip}...」")
+
     return probs, chars
 
 
@@ -220,6 +271,8 @@ def main():
     ap.add_argument("--max-chars", type=int, default=250)
     ap.add_argument("--max-line", type=int, default=75)
     ap.add_argument("--no-self-check", action="store_true", help="跳过自身162条原帖查重")
+    ap.add_argument("--no-delivered-check", action="store_true", help="跳过历史已交付文案查重")
+    ap.add_argument("--record", action="store_true", help="将本次通过检查的文案记入已交付历史库，防止下次重复")
     a = ap.parse_args()
     raw = open(a.file, encoding="utf-8").read() if a.file else (a.text or "")
     posts = split_posts(raw)
@@ -228,9 +281,10 @@ def main():
         sys.exit(1)
 
     self_tweets = [] if a.no_self_check else load_self_tweets()
+    delivered_tweets = [] if a.no_delivered_check else load_delivered_tweets()
     bad = 0
     for i, p in enumerate(posts, 1):
-        probs, chars = check(p, a.max_chars, a.max_line, self_tweets)
+        probs, chars = check(p, a.max_chars, a.max_line, self_tweets, delivered_tweets)
         print(f"#{i} {chars}字 " + ("OK" if not probs else "问题: " + "；".join(probs)))
         bad += bool(probs)
 
@@ -242,6 +296,9 @@ def main():
         bad += len(batch_dups)
 
     print(f"\n共 {len(posts)} 条，{bad} 处问题待改")
+    if bad == 0 and a.record:
+        added = append_delivered(posts)
+        print(f"已归档 {added} 条新交付文案至 {DELIVERED_CORPUS.name}")
     sys.exit(1 if bad else 0)
 
 

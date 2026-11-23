@@ -280,12 +280,15 @@ AI 味最重的根源就是把所有推文都写成“引子 + 事实A + 事实B
 
 ---
 
-## 三、最终交付格式
+## 三、最终交付格式与“绝对不发旧文案”防线
 
-- 定稿前先运行 `python .agents/skills/x-ending-guard/scripts/audit_endings.py --file 草稿.txt`，按提示删掉公众号总结尾句或机械反问，然后跑 `python .agents/skills/x-ai-banger/scripts/lint_draft.py --file 草稿.txt`（自动检查排版、AI 起手/收尾腔、爆款抓手基因、批内撞车、以及是否撞历史原帖）
-- **一件事只选一个最匹配的博主声线发一条**，不同声线自然随机穿插，不按博主死板分组
-- 每条推文放入独立的 ` ```text ``` ` 代码块
-- **代码块前后不输出任何多余前言、分类大标题、解释或自检报告**
+- 定稿前先运行 `python .agents/skills/x-ending-guard/scripts/audit_endings.py --file 草稿.txt`，再跑 `python .agents/skills/x-ai-banger/scripts/lint_draft.py --file 草稿.txt`（自动拦截：AI 起手/收尾腔、爆款抓手缺失、批内撞车、撞自己 162 条老帖、以及**撞车历史已交付给用户的旧文案**）
+- **严禁复发上一轮旧文案**：每次交付给用户的文案，必须存入 `references/delivered_history.txt`（运行 `lint_draft.py --file 草稿.txt --record` 自动归档）；下一轮用户要新文案时，**100% 必须是全新构思、全新切口，绝不把之前交付过的旧文案端出来凑数**
+- **每条必须标明新闻/动态时间**：在每个 ` ```text ``` ` 代码块上方用一行极简标注写明声线、模式与新闻发生日期，例如：
+  `### #1｜兴雨声线 · 时效性｜📅 新闻时间：2026-11-23`
+  `### #2｜Dzy声线 · 半时效｜📅 新闻时间：2026-11-18`
+  `### #3｜果汁仙人 · 非时效｜📅 常青日常`
+- 代码块内部保持**纯正可一键复制的推文**，绝不混入日期标签或解释
 
 ---
 
