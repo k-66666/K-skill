@@ -5,7 +5,8 @@ description: "用反常数字、夺笋阴阳反讽、具体对比和看戏暴击
 
 # 兴雨 (@YxzRainy)｜原创 AI 科技 X 帖
 
-> **前置步骤：动笔前必读 `references/few-shot-examples.md` 中的 15 条未截断真实高赞原帖（10.2万浏览级）与仓库根 `data/hot_terms.md`、`data/hotspots/` 最近 7 天热点。**
+> **前置步骤：动笔前先运行 `python .agents/skills/x-ai-banger/scripts/sample_vibe.py --n 12 --domain ai --author 兴雨` 从全库 224 条完整兴雨真帖里均匀盲抽浸泡语感（不只看高赞爆款），并结合 `data/hot_terms.md` 与 `reports/全量语料深度学习报告_找材与语言组织.md` 对齐当下活水。**
+> **真实数据指纹（全库 224 条实证）**：中位字数 **42 字**、**82.1% 零 emoji**、**71.9% 短帖无空行紧凑输出**、高频用 `……` 留白憋笑，短帖敢一刀捅穿、长帖才分段空行；严禁条条硬套四段模板或强挂 `🤡`。
 
 ## 一、兴雨核心声线 DNA（从完整未截断 10万+ 爆款提炼）
 

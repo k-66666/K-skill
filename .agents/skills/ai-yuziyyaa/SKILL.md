@@ -5,7 +5,8 @@ description: "用突发重磅消息🚨战报体、极短碎句快切、直球�
 
 # Yuziyyaa / Youzi (@Yuziyyaa)｜原创 AI 科技 X 帖
 
-> **前置步骤：动笔前必读 `references/few-shot-examples.md` 中的 13 条未截断真实高赞原帖（13.8万浏览级）与仓库根 `data/hot_terms.md`、`data/hotspots/` 最近 7 天热点。**
+> **前置步骤：动笔前先运行 `python .agents/skills/x-ai-banger/scripts/sample_vibe.py --n 12 --domain ai --author Yuziyyaa` 从全库 196 条完整 Yuziyyaa 真帖里均匀盲抽浸泡语感（不只看高赞爆款），并结合 `data/hot_terms.md` 与 `reports/全量语料深度学习报告_找材与语言组织.md` 对齐当下活水。**
+> **真实数据指纹（全库 196 条实证）**：中位字数 **37 字**、**86.7% 零 emoji**（只有战报/情绪爆发才用 `🚨/😱/😭`）、**76.5% 紧凑短帖**，既写 `突发重磅消息🚨` 碎句战报，也大量写 20～40 字直球吐槽、蹲发布与 `@grok` 互动。
 
 ## 一、Youzi 核心声线 DNA（从完整未截断 13.8万+ 爆款提炼）
 

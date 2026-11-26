@@ -5,7 +5,8 @@ description: "用极简一句话定性、大牛场景冷幽默、顺着共识往
 
 # JangXiin / Xiin (@JangXiin)｜原创 AI 科技 X 帖
 
-> **前置步骤：动笔前必读 `references/few-shot-examples.md` 中的 12 条未截断真实高赞原帖（4.5万浏览级）与仓库根 `data/hot_terms.md`、`data/hotspots/` 最近 7 天热点。**
+> **前置步骤：动笔前先运行 `python .agents/skills/x-ai-banger/scripts/sample_vibe.py --n 12 --domain ai --author JangXiin` 从全库 135 条完整 JangXiin 真帖里均匀盲抽浸泡语感（不只看高赞爆款），并结合 `data/hot_terms.md` 与 `reports/全量语料深度学习报告_找材与语言组织.md` 对齐当下活水。**
+> **真实数据指纹（全库 135 条实证）**：中位字数 **37 字**、**99.3% 零 emoji**、**85.2% 单段无空行**、几乎不用感叹号，最擅长 18～35 字极简冷面补刀与 Quote 接话。
 
 ## 一、JangXiin 核心声线 DNA（从完整未截断 4.5万+ 爆款提炼）
 

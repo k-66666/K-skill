@@ -5,7 +5,8 @@ description: "用御三家数据/跑分罗列、国内用户真实痛点大实�
 
 # Dzy (@j4kcdq)｜原创 AI 科技 X 帖
 
-> **前置步骤：动笔前必读 `references/few-shot-examples.md` 中的 13 条未截断真实高赞原帖（13.6万浏览级）与仓库根 `data/hot_terms.md`、`data/hotspots/` 最近 7 天热点。**
+> **前置步骤：动笔前先运行 `python .agents/skills/x-ai-banger/scripts/sample_vibe.py --n 12 --domain ai --author Dzy` 从全库 116 条完整 Dzy 真帖里均匀盲抽浸泡语感（不只看高赞爆款），并结合 `data/hot_terms.md` 与 `reports/全量语料深度学习报告_找材与语言组织.md` 对齐当下活水。**
+> **真实数据指纹（全库 116 条实证）**：中位字数 **45 字**、**93.1% 零 emoji**、**61.2% 无空行短平快直喷**、高频直接 `@grok` 逼问站队或抛硬代价二选一；不强求每条写成长清单。
 
 ## 一、Dzy 核心声线 DNA（从完整未截断 13.6万+ 爆款提炼）
 
