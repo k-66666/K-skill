@@ -84,4 +84,4 @@ python .agents/skills/ai-jangxiin/scripts/check_overlap.py --file 草稿.txt --t
 python .agents/skills/ai-jangxiin/scripts/lint_draft.py --file 草稿.txt
 ```
 
-- 按条交付可独立复制的正文（默认放入独立 ` ```text ``` ` 代码块，保持空行呼吸感）。
+- **每条文案上方必须标明具体发生时间与时效性**（格式：`### #1｜JangXiin · 时效性/半时效性/非时效性｜📅 发生时间：YYYY-MM-DD HH:MM (CST)（或关联事件日期/无特定事件）｜⏱️ 时效说明`），正文放入独立 ` ```text ``` ` 代码块，块内不混入标签。
