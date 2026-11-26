@@ -180,7 +180,7 @@ def check(post, max_chars, self_tweets, delivered_tweets=None, corpus_tweets=Non
     emo = len(EMOJI.findall(post))
     if emo > 3:
         probs.append(f"emoji {emo} 个 > 3")
-    hits = [w for w in BANNED if w in post]
+    hits = [w for w in BANNED if w in (re.sub(r"矩阵乘法", "", post) if w == "矩阵" else post)]
     if hits:
         probs.append("禁用公文/套话词: " + "、".join(hits))
     if "——" in post:

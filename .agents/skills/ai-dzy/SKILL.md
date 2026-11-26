@@ -79,8 +79,9 @@ Dzy 的灵魂是**“替国内普通 AI 用户算账、摆数据、问出反常�
 ## 二-1、Dzy 三模式路由（尤其半时效性黄金法则）
 
 1. **时效性（6 小时窗口）**：先过 `ai-hotspot-radar` + `ai-fact-checker`，把刚出的新榜单分数或新功能跟御三家现役模型摆在一起对比（**骨架 3**）。
-2. **半时效性（Dzy 最强爆款区，不受 6 小时限制）**：
-   - **必读热点库**：先读 `data/hot_terms.md` 与 `data/hotspots/` 最近 7 天归档 + `reports/ai-circle-context-and-meme-links-2026-11-19.md`，并联网核实近期御三家（GPT-6.2 Astra/Sol、Gemini 4 Neon/Carbon/Argon、Claude Opus 5.5/Fable 5.2）及热门工具（Antigravity、Claude Code、Codex）的真实口碑、价格与使用门槛。
+2. **半时效性（Dzy 最强爆款区，核心铁律：多模型同台玩梗，不受 6 小时限制）**：
+   - **必读热点库**：先读 `data/hot_terms.md` 与 `data/hotspots/` 最近 7 天归档 + `reports/全量语料深度学习报告_找材与语言组织.md`。
+   - **Dzy 式半时效核心杀招 =「把近期御三家+国产热门模型拉到一张牌桌上比数据、比偏科、互换外号、拟人对话吐槽」**（绝不写单模型干燥说明书）。
    - **Dzy 式半时效核心杀招 =「把近一两周御三家的格局变化、国内真实使用门槛或反常定价策略列成清单，捅破窗户纸」**：
      - 例 1（格局归纳）：`现在的 Gemini 以发布速度取胜 / Claude 以性能强度取胜 / GPT 以性价比取胜……三人行必有北美大豆包的定律被打破了！！！`
      - 例 2（国内门槛大实话）：拿近期 Antigravity 挑梯子纯度 + Claude 封号 + GPT 省心做对比（**骨架 2**）。
