@@ -29,7 +29,7 @@ BANNED = [
     "值得关注", "值得一提", "毋庸置疑", "翻译一下", "说到底", "本质上", "归根结底",
     "下半场", "重构了", "颠覆了", "护城河", "降维打击", "细思极恐",
     "我先自首", "做个最真实的", "问个扎心的", "你会保哪一个", "这账怎么算",
-    "断网停服", "当场瘫痪", "口嫌体正直", "合着这玩意儿", "我倒觉得",
+    "断网停服", "当场瘫痪", "口嫌体正直", "合着这玩意儿", "我倒觉得", "别打太极",
     "像在开班会", "像居委会大妈", "像政务大厅",
 ]
 
@@ -45,6 +45,7 @@ AI_CLOSERS = [
 SURVEY_BINARY_RE = re.compile(r"(?:是|还能)[^。！？\n]{1,10}[，,]\s*还是(?:直接|当场|彻底)[^。！？\n]{1,10}[？?]")
 MIRROR_COMPARE_RE = re.compile(r"在[^。\n]{1,12}那边[\s\S]{1,60}在(?:国内|[^。\n]{1,12}这边)")
 PARALLEL_VERB_RE = re.compile(r"(?:赢在|擅长|适合|胜在)")
+OBSERVER_PERSONA_RE = re.compile(r"(?:^|[，,\s：:])(?:看?有人|看到个|看?一堆人|一帮人|某人|有老哥|有个哥们|结果有人|终于有人|评论区(?:直接|一句))")
 
 MODEL_NOISE_RE = re.compile(
     r"(?i)(?:gpt[-\s]?\d+(?:\.\d+)?(?:\s*(?:astra|sol|max|pro|mini|flash|cyber))?|"
@@ -200,6 +201,8 @@ def check(post, max_chars, self_tweets, delivered_tweets=None, corpus_tweets=Non
         probs.append("AI 镜像对比模板（在A那边…在B这边…）")
     if len(PARALLEL_VERB_RE.findall(post)) >= 3:
         probs.append("AI 对称排比结构（≥3处 赢在/擅长/适合）")
+    if OBSERVER_PERSONA_RE.search(post):
+        probs.append("旁观转播视角（禁用 看有人/看到个/一堆人/有老哥/评论区说）")
     if chars > 55 and "\n\n" not in post:
         probs.append("中长帖缺少空行换行呼吸感")
     if "**" in post:
