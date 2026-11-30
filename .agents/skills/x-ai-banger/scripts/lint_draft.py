@@ -52,7 +52,7 @@ MODEL_NOISE_RE = re.compile(
     r"gemini(?:\s*\d+(?:\.\d+)?)?(?:\s*(?:neon|carbon|argon|hydrogen|krypton|ultra|pro|flash))?|"
     r"claude(?:\s*(?:code|desktop|cli|fable|opus|sonnet|saga|ship))?(?:\s*\d+(?:\.\d+)?)?|"
     r"fable\s*\d+(?:\.\d+)?|opus\s*\d+(?:\.\d+)?|antigravity|agy\s*cli|ai\s*studio|"
-    r"openai|anthropic|google|deepmind|deepseek(?:\s*v?\d+(?:\.\d+)?)?|qwen(?:\s*\d+(?:\.\d+)?)?|"
+    r"openai|anthropic|google|deepmind|deepseek(?:\s*v?\d+(?:\.\d+)?(?:\s*(?:flash|pro|coder))?(?:\s*\d{4})?)?|qwen(?:\s*\d+(?:\.\d+)?)?|"
     r"glm(?:\s*\d+(?:\.\d+)?)?|inkling(?:\s*\d+)?(?:\s*mini)?|gestalt|grok(?:\s*\d+(?:\.\d+)?)?|"
     r"cursor|codex|tesla|fsd(?:\s*v?\d+)?|lean|mathlib|豆包|元宝|混元|kimi)"
 )
